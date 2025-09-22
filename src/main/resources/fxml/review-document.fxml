@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.jala.university.presentation.controller.ReviewDocumentController"
+      spacing="20"
+      stylesheets="@/css/styles.css"
+      styleClass="dialog-pane">
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+        <URL value="@../css/review-document.css"/>
+    </stylesheets>
+
+    <VBox alignment="CENTER" styleClass="header-box">
+        <Label styleClass="modal-title"
+               text="Document Validation"/>
+    </VBox>
+
+    <VBox styleClass="card" spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+        <Label text="Provider Information" styleClass="section-title"/>
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="5" right="5" bottom="5" left="5"/>
+            </padding>
+
+            <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="idField" editable="false"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       styleClass="text-field"/>
+
+            <Label text="Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="nameField" editable="false"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       styleClass="text-field"/>
+
+            <Label text="Institution:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="instField" editable="false"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                       styleClass="text-field"/>
+        </GridPane>
+    </VBox>
+
+    <TitledPane text="Legal Documentation"
+                expanded="true"
+                styleClass="card">
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <TextField fx:id="docPathField"
+                       promptText="Document path"
+                       editable="false"
+                       HBox.hgrow="ALWAYS"
+                       styleClass="text-field"/>
+
+            <Button text="Open"
+                    fx:id="openDocBtn"
+                    onAction="#onOpenDocument"
+                    styleClass="small-button"/>
+        </HBox>
+    </TitledPane>
+
+    <VBox styleClass="card" spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+        <Label text="Document Validation" styleClass="section-title"/>
+        <VBox spacing="15">
+            <HBox spacing="15">
+                <Button text="Approved"
+                        fx:id="approveBtn"
+                        onAction="#onApprove"
+                        styleClass="button-primary"/>
+
+                <Button text="Rejected"
+                        fx:id="rejectBtn"
+                        onAction="#onReject"
+                        styleClass="button-danger"/>
+            </HBox>
+
+            <TextArea fx:id="reasonArea"
+                      promptText="Rejection reason..."
+                      disable="true"
+                      wrapText="true"
+                      prefRowCount="4"
+                      styleClass="input-field"/>
+        </VBox>
+    </VBox>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Cancel"
+                onAction="#onCancel"
+                styleClass="button-danger"/>
+
+        <Button text="Save"
+                onAction="#onSave"
+                styleClass="button-primary"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.jala.university.presentation.controller.EmployeeMenuController"
+            prefWidth="1200" prefHeight="800"
+            styleClass="root">
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+        <URL value="@../css/menu-styles.css"/>
+        <URL value="@../css/admin-menu-styles.css"/>
+    </stylesheets>
+
+    <HBox styleClass="header-box" prefHeight="80" spacing="20"
+          AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <Label text="Employee Dashboard" styleClass="header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <Button text="Logout" styleClass="button-danger" onAction="#onLogout"/>
+        </HBox>
+    </HBox>
+
+    <HBox AnchorPane.topAnchor="80" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <VBox styleClass="sidebar" HBox.hgrow="NEVER">
+            <VBox styleClass="user-info" spacing="5">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="user-icon"/>
+                    <VBox spacing="2">
+                        <Label fx:id="adminNameLabel" text="Employee" styleClass="client-name"/>
+                        <Label text="Role: Employee" styleClass="client-role"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+            <VBox spacing="15" styleClass="sidebar-buttons">
+                <Button text="Dashboard" styleClass="button-sidebar" onAction="#onDashboard"/>
+                <Button text="Create User" styleClass="button-sidebar" onAction="#onCreateUser"/>
+                <Button text="View Users" styleClass="button-sidebar" onAction="#onListUsers"/>
+                <Button text="View Services" styleClass="button-sidebar" onAction="#onListServices"/>
+                <Button text="Search Debts" styleClass="button-sidebar" onAction="#onSearchDebts" />
+                <Button text="View Providers" styleClass="button-sidebar" onAction="#onListProviders"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Settings" styleClass="button-sidebar" onAction="#onSettings"/>
+            </VBox>
+        </VBox>
+        <ScrollPane fx:id="mainScrollPane"
+                    fitToWidth="true" fitToHeight="true"
+                    HBox.hgrow="ALWAYS"
+                    AnchorPane.topAnchor="80"
+                    AnchorPane.leftAnchor="200"
+                    AnchorPane.rightAnchor="0"
+                    AnchorPane.bottomAnchor="0">
+            <fx:include source="employee-dashboard.fxml"/>
+        </ScrollPane>
+    </HBox>
+</AnchorPane>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<AnchorPane prefWidth="1200" prefHeight="800"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.jala.university.presentation.controller.ListUserController">
+
+    <stylesheets>
+        <URL value="@../css/list-users-style.css" />
+        <URL value="@../css/styles.css" />
+    </stylesheets>
+
+    <HBox styleClass="alt-header-box" prefHeight="80" spacing="20"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+        <Label text="User List" styleClass="alt-header-title"/>
+    </HBox>
+
+    <VBox layoutX="50" layoutY="100" spacing="20" styleClass="list-container">
+        <HBox spacing="16">
+            <TextField fx:id="searchText" onKeyPressed="#txtKeyPressed" prefHeight="52.0" prefWidth="450.0" promptText="Searching for name or email..." HBox.hgrow="ALWAYS" />
+            <Button onAction="#searchEvent" prefHeight="52.0" prefWidth="10.0" styleClass="small-button" text="Search" HBox.hgrow="ALWAYS" />
+            <VBox prefHeight="52.0" prefWidth="100.0">
+                <children>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Filter by Role" />
+                    <ComboBox fx:id="comboBoxRol" onAction="#rolComboboxEvent" styleClass="combo-box" prefHeight="40.0" prefWidth="135.0" promptText="Role" />
+                </children>
+            </VBox>
+            <VBox prefHeight="52.0" prefWidth="100.0">
+                <children>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Filter by Status" />
+                    <ComboBox fx:id="comboBoxStatus" onAction="#statusComboboxEvent" styleClass="combo-box" prefHeight="40.0" prefWidth="135.0" promptText="Status" />
+                </children>
+            </VBox>
+        </HBox>
+        <TableView fx:id="usersTable" styleClass="user-table">
+            <columns>
+                <TableColumn fx:id="nameColumn" prefWidth="200.0" reorderable="false" resizable="false" styleClass="table-column" text="First Name" />
+                <TableColumn fx:id="surnameColumn" prefWidth="200.0" reorderable="false" resizable="false" styleClass="table-column" text="Last Name" />
+                <TableColumn fx:id="emailColumn" prefWidth="220.0" reorderable="false" resizable="false" styleClass="table-column" text="Email" />
+                <TableColumn fx:id="roleColumn" prefWidth="90.0" reorderable="false" resizable="false" styleClass="table-column" text="Role" />
+                <TableColumn fx:id="statusColumn" prefWidth="190.0" reorderable="false" resizable="false" styleClass="table-column" text="Status" />
+            </columns>
+        </TableView>
+        <HBox alignment="CENTER_RIGHT" spacing="20">
+            <Button onAction="#onAdminMenu" styleClass="button-outline" text="Back" />
+            <Button onAction="#onEditUser" styleClass="button-warning" text="Edit" />
+            <Button onAction="#onDeleteUser" styleClass="button-danger" text="Delete" />
+            <Button onAction="#onCreateUser" styleClass="button-primary" text="Create" />
+        </HBox>
+    </VBox>
+</AnchorPane>

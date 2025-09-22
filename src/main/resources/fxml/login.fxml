@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<AnchorPane prefWidth="1300" prefHeight="800"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.jala.university.presentation.controller.LoginController">
+
+   <stylesheets>
+      <URL value="@../css/styles.css"/>
+      <URL value="@../css/login-style.css"/>
+   </stylesheets>
+
+   <HBox styleClass="header-box" prefHeight="80" spacing="20"
+         AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+      <Button mnemonicParsing="false" onAction="#onBack" styleClass="button-secondary" text="🡰" />
+      <Label text="Login" styleClass="header-title"/>
+   </HBox>
+
+   <VBox spacing="20" alignment="CENTER"
+         AnchorPane.topAnchor="150"
+         AnchorPane.leftAnchor="440"
+         prefWidth="320">
+
+      <VBox spacing="5" prefWidth="320">
+         <Text text="Email Address" styleClass="form-label"/>
+         <TextField fx:id="emailField" styleClass="form-field" prefWidth="320"/>
+      </VBox>
+
+      <VBox spacing="5" prefWidth="320">
+         <Text text="Password" styleClass="form-label"/>
+         <PasswordField fx:id="passwordField" styleClass="form-field" prefWidth="320"/>
+      </VBox>
+
+
+      <HBox alignment="CENTER" spacing="20">
+         <Button  styleClass="button-danger" text="Cancel" onAction="#onCancel" />
+         <Button text="Log In" styleClass="button-primary" onAction="#onLogin" />
+      </HBox>
+   </VBox>
+
+</AnchorPane>

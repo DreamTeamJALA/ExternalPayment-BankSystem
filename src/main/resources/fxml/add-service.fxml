@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<VBox prefWidth="1200" prefHeight="800"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.university.presentation.controller.AddServiceController"
+      spacing="20"
+      alignment="TOP_CENTER">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+        <URL value="@../css/service-form.css"/>
+    </stylesheets>
+
+    <!-- Header -->
+    <Label text="Add New Service" styleClass="header-label"/>
+
+    <VBox spacing="10" alignment="TOP_LEFT" styleClass="form-container">
+        <Label text="Service Information" styleClass="section-header"/>
+
+        <GridPane hgap="15" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150" halignment="RIGHT"/>
+                <ColumnConstraints prefWidth="250"/>
+                <ColumnConstraints prefWidth="150" halignment="RIGHT"/>
+                <ColumnConstraints prefWidth="250"/>
+                <ColumnConstraints prefWidth="80"/>
+            </columnConstraints>
+
+            <!-- Service ID (readonly) -->
+            <Label text="Service ID *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="idField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
+
+            <!-- Provider -->
+            <Label text="Provider *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="providerCombo" promptText="Select a provider..."
+                      GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+            <Label fx:id="providerNameError" text="You must select a provider"
+                   styleClass="error-label" visible="false" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <!-- Category -->
+            <Label text="Category *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="categoryCombo" promptText="Select category..."
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label fx:id="categoryError" text="Category is required"
+                   styleClass="error-label" visible="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <!-- Country -->
+            <Label text="Country *" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="countryCombo" promptText="Select country..."
+                      GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            <Label fx:id="countryError" text="Country is required"
+                   styleClass="error-label" visible="false"
+                   GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+            <!-- Region / State -->
+            <Label text="Region *" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="regionCombo" promptText="Select region..."
+                      GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <Label fx:id="regionError" text="Region is required"
+                   styleClass="error-label" visible="false" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            <!-- Service Type -->
+            <Label text="Service Type *" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="serviceTypeCombo" promptText="Select service type..."
+                      GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            <Button text="Add +" fx:id="addServiceTypeButton" styleClass="small-button"
+                    onAction="#onAddServiceType"
+                    GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+            <Label fx:id="serviceTypeError" text="You must select a service type"
+                   styleClass="error-label" visible="false"
+                   GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+            <!-- Rates -->
+            <Label text="Rates" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+            <TextField fx:id="ratesField" GridPane.rowIndex="8" GridPane.columnIndex="1"
+                       promptText="Enter rates"/>
+
+        </GridPane>
+
+        <!-- Verification Status -->
+        <Label text="Verification Status" styleClass="verification-header"/>
+        <CheckBox fx:id="verificationCheck" text="Mark as verified"/>
+    </VBox>
+
+    <HBox spacing="20" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#onCancel"
+                styleClass="button-danger"/>
+        <Button text="Save Service" onAction="#onSave"
+                styleClass="button-primary"/>
+    </HBox>
+</VBox>

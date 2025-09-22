@@ -1,0 +1,199 @@
+/* Additional styles for Consulta de Deudas interface */
+
+/* Radio button styles */
+.radio-button {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2C2C2C;
+    -fx-font-weight: bold;
+}
+
+.radio-button .radio {
+    -fx-background-color: white;
+    -fx-border-color: #5CB338;
+    -fx-border-width: 2px;
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-padding: 4px;
+}
+
+.radio-button:selected .radio {
+    -fx-background-color: #5CB338;
+    -fx-border-color: #5CB338;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: white;
+    -fx-background-radius: 50%;
+}
+
+.radio-button:hover .radio {
+    -fx-border-color: #48962C;
+    -fx-effect: dropshadow(gaussian, rgba(92,179,56,0.2), 4, 0.5, 0, 0);
+}
+
+.service-result-card {
+    -fx-background-color: #F8F9FA;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 20px;
+    -fx-border-color: #E9ECEF;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.03), 3, 0, 0, 1);
+}
+
+.service-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C2C2C;
+}
+
+.status-badge {
+    -fx-background-color: #D4EDDA;
+    -fx-text-fill: #155724;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 8px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #C3E6CB;
+    -fx-border-width: 1px;
+}
+
+.detail-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+    -fx-font-weight: normal;
+}
+
+.detail-value {
+    -fx-font-size: 12px;
+    -fx-text-fill: #2C2C2C;
+    -fx-font-weight: bold;
+}
+
+.amount-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DC3545;
+}
+
+.payment-method-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 15px;
+    -fx-border-color: #E9ECEF;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.02), 2, 0, 0, 1);
+}
+
+.payment-method-card:hover {
+    -fx-background-color: #F8F9FA;
+    -fx-border-color: #5CB338;
+    -fx-effect: dropshadow(two-pass-box, rgba(92,179,56,0.1), 4, 0, 0, 2);
+}
+
+.payment-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C2C2C;
+}
+
+.payment-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.payment-icon-bank,
+.payment-icon-card,
+.payment-icon-qr {
+    -fx-min-width: 24px;
+    -fx-min-height: 24px;
+    -fx-max-width: 24px;
+    -fx-max-height: 24px;
+    -fx-background-size: 24px 24px;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+
+.payment-icon-bank {
+    -fx-background-color: #007BFF;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+}
+
+.payment-icon-card {
+    -fx-background-color: #28A745;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+}
+
+.payment-icon-qr {
+    -fx-background-color: #6F42C1;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+}
+
+.arrow-icon {
+    -fx-font-size: 16px;
+    -fx-text-fill: #CED4DA;
+    -fx-font-weight: bold;
+}
+
+/* Enhanced button styles for search criteria */
+.button-primary.search-criteria {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 13px;
+}
+
+.button-outline.search-criteria {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 13px;
+}
+
+/* Input field focus enhancement */
+.text-field:focused {
+    -fx-border-color: #5CB338;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(92,179,56,0.15), 6, 0.5, 0, 0);
+}
+
+/* Custom scroll pane for main content */
+.main-scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-opacity: 0.7;
+}
+
+.main-scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: #F8F9FA;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+}
+
+.main-scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #CED4DA;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+}
+
+.main-scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #ADB5BD;
+}
+
+/* Section spacing improvements */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5CB338;
+    -fx-padding: 0 0 5px 0;
+}
+
+/* Card hover effects */
+.card:hover {
+    -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.08), 8, 0, 0, 3);
+}

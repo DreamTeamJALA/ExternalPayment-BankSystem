@@ -1,0 +1,60 @@
+.table-view {
+    -fx-max-width: 830px;
+    -fx-pref-width: 830px;
+}
+
+.col-id {
+    -fx-pref-width: 60px;
+    -fx-max-width: 60px;
+}
+
+.col-provider {
+    -fx-pref-width: 180px;
+    -fx-max-width: 180px;
+}
+
+.col-type {
+    -fx-pref-width: 120px;
+    -fx-max-width: 120px;
+}
+
+.col-country, .col-region {
+    -fx-pref-width: 100px;
+    -fx-max-width: 100px;
+}
+
+.col-status {
+    -fx-pref-width: 100px;
+    -fx-max-width: 100px;
+}
+
+.col-verified {
+    -fx-pref-width: 80px;
+    -fx-max-width: 80px;
+}
+
+.col-action {
+    -fx-pref-width: 120px;
+    -fx-max-width: 120px;
+}
+
+.button-icon {
+    -fx-background-color: transparent;
+    -fx-padding: 5px;
+    -fx-font-size: 16px;
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-cursor: hand;
+}
+
+.button-icon:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+.favorite-active {
+    -fx-text-fill: #FFD700;
+}
+
+.favorite-active:hover {
+    -fx-text-fill: #FFA500;
+}

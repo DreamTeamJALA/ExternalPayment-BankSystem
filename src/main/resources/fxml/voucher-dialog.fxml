@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.university.presentation.controller.VoucherController"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="400"
+      prefHeight="200">
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+    </stylesheets>
+
+    <Label text="Successful Payment!" styleClass="modal-title" />
+
+    <HBox alignment="CENTER" spacing="15">
+        <Button fx:id="btnDownload" text="Download Voucher" styleClass="button-info" />
+        <Button fx:id="btnAccept" text="Accept" styleClass="button-primary" />
+    </HBox>
+</VBox>

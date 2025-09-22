@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="390.0" prefWidth="813.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.jala.university.presentation.controller.ModifyProviderController">
+
+    <stylesheets>
+        <URL value="@../css/edit-user-style.css" />
+        <URL value="@../css/styles.css" />
+    </stylesheets>
+    <children>
+
+        <HBox prefHeight="80" spacing="20" styleClass="alt-header-box" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+            <children>
+                <Label styleClass="alt-header-title" text="Edit Provider" />
+            </children>
+        </HBox>
+
+        <VBox layoutX="117.0" layoutY="80.0" spacing="20" styleClass="form-container">
+            <children>
+                <VBox prefHeight="199.0" prefWidth="575.0">
+                    <children>
+                        <Label styleClass="modal-title" text="Provider Information" />
+                        <GridPane hgap="15" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="171.0" prefWidth="620.0" vgap="15">
+                            <children>
+                                <Label styleClass="form-label" text="Provider ID *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="idField" minHeight="-Infinity" prefHeight="25.0" prefWidth="302.0" styleClass="form-field" GridPane.rowIndex="1" />
+
+                                <Label styleClass="form-label" text="Provider Name *" GridPane.columnIndex="1" />
+                                <TextField fx:id="providerField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label styleClass="form-label" text="Entity Name *" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="entityField" styleClass="form-field" GridPane.rowIndex="3" />
+
+                                <Label styleClass="form-label" text="Provider Status *" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <ComboBox fx:id="statusCombobox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </children>
+                            <columnConstraints>
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <HBox alignment="CENTER" layoutX="511.0" layoutY="319.0" spacing="20">
+            <children>
+                <Button onAction="#onCancel" styleClass="button-danger" text="Cancel" />
+                <Button onAction="#onSave" styleClass="button-primary" text="Save" />
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.university.presentation.controller.AdminDashboardController"
+      styleClass="main-content"
+      spacing="25">
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+        <URL value="@../css/dashborard-styles.css"/>
+    </stylesheets>
+
+    <HBox spacing="20" alignment="CENTER">
+        <!-- Statistic Cards -->
+        <VBox styleClass="favorite-service-box">
+            <Label text="Total Users" styleClass="section-title"/>
+            <Label fx:id="totalUsersLabel" text="—" styleClass="balance-value"/>
+        </VBox>
+        <VBox styleClass="favorite-service-box">
+            <Label text="Active Services" styleClass="section-title"/>
+            <Label fx:id="activeServicesLabel" text="—" styleClass="balance-value"/>
+        </VBox>
+        <VBox styleClass="favorite-service-box">
+            <Label text="Total Services" styleClass="section-title"/>
+            <Label fx:id="totalServicesLabel" text="—" styleClass="balance-value"/>
+        </VBox>
+        <VBox styleClass="favorite-service-box">
+            <Label text="Active Providers" styleClass="section-title"/>
+            <Label fx:id="activeProvidersLabel" text="—" styleClass="balance-value"/>
+        </VBox>
+        <VBox styleClass="favorite-service-box">
+            <Label text="Total Providers" styleClass="section-title"/>
+            <Label fx:id="totalProvidersLabel" text="—" styleClass="balance-value"/>
+        </VBox>
+        <VBox styleClass="favorite-service-box">
+            <Label text="Total Deposits" styleClass="section-title"/>
+            <Label fx:id="totalDepositsLabel" text="—" styleClass="balance-value"/>
+        </VBox>
+        <VBox styleClass="favorite-service-box">
+            <Label text="Total Registrations" styleClass="section-title"/>
+            <Label fx:id="totalRegistrationsLabel" text="—" styleClass="balance-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- User Table -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Label text="Recently Registered Users" styleClass="subtitle"/>
+            <Button text="New User" styleClass="small-button" onAction="#onCreateUser"/>
+        </HBox>
+        <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED">
+            <TableView fx:id="recentUsersTable" minHeight="150" prefHeight="150">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn text="First Name" fx:id="userNameColumn"/>
+                    <TableColumn text="Last Name"  fx:id="userSurnameColumn"/>
+                    <TableColumn text="Email"      fx:id="userEmailColumn"/>
+                    <TableColumn text="Role"       fx:id="userRoleColumn"/>
+                    <TableColumn text="Status"     fx:id="userStatusColumn"/>
+                    <TableColumn text="Date"       fx:id="userDateColumn"/>
+                </columns>
+            </TableView>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Services Table -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Label text="Recently Added Services" styleClass="subtitle"/>
+            <Button text="New Service" styleClass="small-button" onAction="#onCreateService"/>
+        </HBox>
+        <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED">
+            <TableView fx:id="recentServicesTable" minHeight="150" prefHeight="150">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn text="Provider"      fx:id="serviceProviderColumn"/>
+                    <TableColumn text="Service Type"  fx:id="serviceTypeColumn"/>
+                    <TableColumn text="Country"       fx:id="serviceCountryColumn"/>
+                    <TableColumn text="Region"        fx:id="serviceRegionColumn"/>
+                    <TableColumn text="Status"        fx:id="serviceStatusColumn"/>
+                    <TableColumn text="Date"          fx:id="serviceDateColumn"/>
+                </columns>
+            </TableView>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Providers Table -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Label text="Recently Registered Providers" styleClass="subtitle"/>
+            <Button text="Add Provider" styleClass="small-button" onAction="#onAddProvider"/>
+        </HBox>
+        <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED">
+            <TableView fx:id="recentProvidersTable" minHeight="150" prefHeight="150">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn text="Name"         fx:id="provNameColumn"/>
+                    <TableColumn text="Institution"  fx:id="provInstitutionColumn"/>
+                    <TableColumn text="Status"       fx:id="provStatusColumn"/>
+                    <TableColumn text="Date"         fx:id="provDateColumn"/>
+                </columns>
+            </TableView>
+        </ScrollPane>
+    </VBox>
+</VBox>

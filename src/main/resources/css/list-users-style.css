@@ -1,0 +1,20 @@
+.list-container {
+    -fx-padding: 20px;
+    -fx-spacing: 25px;
+}
+
+.user-table {
+    -fx-pref-height: 400px;
+    -fx-pref-width: 900px;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-column {
+    -fx-alignment: center-left;
+    -fx-font-size: 14px;
+}
+
+.table-column .label {
+    -fx-text-fill: #5CB338;
+    -fx-font-weight: bold;
+}

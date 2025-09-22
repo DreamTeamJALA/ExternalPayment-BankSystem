@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="1200" prefHeight="800"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.jala.university.presentation.controller.DebtController"
+      styleClass="main-content"
+      stylesheets="@../css/styles.css,@../css/client-menu-styles.css,@../css/debt-consultation.css">
+
+    <HBox styleClass="header-box">
+        <Label text="🔍 Consult Debts of Services" styleClass="header-title" />
+    </HBox>
+
+    <!-- Search Criteria Section -->
+    <VBox styleClass="card" spacing="15">
+        <Label text="📋 Search Criteria" styleClass="section-title" />
+
+        <!-- Radio buttons for search criteria -->
+        <HBox spacing="20">
+            <RadioButton fx:id="contractRadio" text="Contract Number" selected="true" styleClass="radio-button" />
+            <RadioButton fx:id="nitRadio" text="NIT" styleClass="radio-button" />
+            <RadioButton fx:id="customerCodeRadio" text="Client Code" styleClass="radio-button" />
+        </HBox>
+
+        <!-- Search Input -->
+        <VBox spacing="8">
+            <Label fx:id="searchLabel" text="Contract Number" styleClass="detail-value" />
+            <TextField fx:id="searchField" promptText="Insert Contract Number"
+                       styleClass="text-field" />
+        </VBox>
+
+        <!-- Service Selection -->
+        <VBox spacing="8">
+            <Label text="Select provider (Optional)" styleClass="detail-value" />
+            <ComboBox fx:id="serviceComboBox" promptText="All providers" styleClass="combo-box" />
+        </VBox>
+
+        <!-- Search Button -->
+        <HBox>
+            <Button text="🔍 Search debts" styleClass="button-primary"
+                    onAction="#handleSearch" />
+        </HBox>
+    </VBox>
+
+    <!-- Results Section -->
+    <VBox styleClass="card" spacing="15" fx:id="resultadosSection" visible="{hasResults}">
+        <Label text="📋 Search results" styleClass="section-title" />
+
+        <!-- Service Result Card -->
+        <VBox styleClass="service-result-card" spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="lblServiceName" text="ELFEC - Energía Eléctrica"
+                               styleClass="service-name" />
+                        <Label fx:id="lblEstado" text="Electrificad" styleClass="status-badge" />
+                    </HBox>
+
+                    <GridPane hgap="20" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="100" />
+                            <ColumnConstraints minWidth="120" />
+                            <ColumnConstraints minWidth="100" />
+                            <ColumnConstraints minWidth="120" />
+                        </columnConstraints>
+
+                        <Label text="Contract Number" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Label fx:id="contractNumberLabel" text="CT-2023-4587" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Client" styleClass="detail-label" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <Label text="Juan Pérez Martínez" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Period" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Label text="Octubre 2023" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Due date" styleClass="detail-label" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <Label fx:id="dueDateLabel" text="15/11/2023" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                    </GridPane>
+                </VBox>
+
+                <VBox alignment="CENTER_RIGHT" spacing="5">
+                    <Label text="Payment Amount" styleClass="detail-label" />
+                    <Label fx:id="amountLabel" text="245.50 BOB" styleClass="amount-value" />
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Payment Methods Section -->
+        <VBox spacing="15">
+            <Label text="📄 Payment Methods" styleClass="section-title" />
+
+            <VBox spacing="10">
+                <!-- Bank Account Payment -->
+                <HBox styleClass="payment-method-card" spacing="15" onMouseClicked="#handleBankAccount">
+                    <Region styleClass="payment-icon-bank" />
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Bank Account" styleClass="payment-title" />
+                        <Label text="Pay from your associated bank account" styleClass="payment-description" />
+                    </VBox>
+                    <Label text="❯" styleClass="arrow-icon" />
+                </HBox>
+
+                <!-- Credit/Debit Card Payment -->
+                <HBox styleClass="payment-method-card" spacing="15" onMouseClicked="#handleCreditCard">
+                    <Region styleClass="payment-icon-card" />
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Credit/Debit Card" styleClass="payment-title" />
+                        <Label text="Pay with Visa, Mastercard or local" styleClass="payment-description" />
+                    </VBox>
+                    <Label text="❯" styleClass="arrow-icon" />
+                </HBox>
+
+                <!-- QR Payment -->
+                <HBox styleClass="payment-method-card" spacing="15" onMouseClicked="#handleQR">
+                    <Region styleClass="payment-icon-qr" />
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Pay with QR" styleClass="payment-title" />
+                        <Label text="Scan this QR using your bank app" styleClass="payment-description" />
+                    </VBox>
+                    <Label text="❯" styleClass="arrow-icon" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </VBox>
+</VBox>

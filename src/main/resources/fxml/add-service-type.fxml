@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.university.presentation.controller.AddServiceTypeController"
+      styleClass="modal-container"
+      spacing="15" prefWidth="420" prefHeight="220"
+      alignment="CENTER">
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+    </stylesheets>
+
+    <padding>
+        <Insets top="25" right="25" bottom="15" left="25"/>
+    </padding>
+
+    <Label text="New Service Type" styleClass="modal-title"/>
+
+    <VBox styleClass="card" spacing="10">
+        <padding>
+            <Insets top="12" right="12" bottom="12" left="12"/>
+        </padding>
+
+        <VBox spacing="6">
+            <Label text="Type Name *" styleClass="text-medium"/>
+            <TextField fx:id="newTypeField" promptText="Enter name..." styleClass="input-field"/>
+            <Label fx:id="errorLabel" text="⚠ Name cannot be empty." styleClass="error-label" visible="false"/>
+        </VBox>
+    </VBox>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#onCancel" styleClass="button-danger"/>
+        <Button text="Save" onAction="#onSaveType" styleClass="button-primary"/>
+    </HBox>
+</VBox>

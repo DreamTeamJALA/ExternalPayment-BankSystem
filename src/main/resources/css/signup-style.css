@@ -1,0 +1,53 @@
+.signup-container {
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+    -fx-padding: 30px 0 0 0;
+}
+
+.account-section {
+    -fx-background-color: #fef9e1;
+    -fx-border-color: #E5D0AC;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 16px;
+}
+
+.subtitle {
+    -fx-fill: #5CB338;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.grid-pane {
+    -fx-hgap: 20px;
+    -fx-vgap: 15px;
+}
+
+.form-field:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #f5f5f5;
+}
+
+#accountNumberField, #createdDateField {
+    -fx-font-style: italic;
+    -fx-text-fill: #666666;
+}
+
+#currencyComboBox, #statusComboBox {
+    -fx-prompt-text-fill: #999999;
+}
+
+#clientNameField {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+#balanceField {
+    -fx-font-style: italic;
+    -fx-text-fill: #5CB338;
+}
+
+.combo-box-popup .list-view {
+    -fx-pref-width: 300px;
+}

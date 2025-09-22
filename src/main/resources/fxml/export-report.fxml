@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.university.presentation.controller.ExportReportController"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="300" prefHeight="200">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+    </stylesheets>
+
+    <Label text="Select export format:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+    <Button fx:id="exportPdfButton" text="Export PDF" onAction="#onExportPDF" prefWidth="200" styleClass="button-info"/>
+    <Button fx:id="exportCsvButton" text="Export CSV" onAction="#onExportCSV" prefWidth="200" styleClass="button-info"/>
+    <Button text="Cancel" onAction="#onCancel" prefWidth="200" styleClass="button-danger"/>
+</VBox>

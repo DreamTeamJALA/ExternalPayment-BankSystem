@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefWidth="1300" prefHeight="800"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.jala.university.presentation.controller.SignupController">
+
+   <stylesheets>
+      <URL value="@../css/styles.css" />
+      <URL value="@../css/signup-style.css" />
+   </stylesheets>
+
+   <HBox prefHeight="80" spacing="20" styleClass="header-box" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+      <Button mnemonicParsing="false" onAction="#onBack" styleClass="button-secondary" text="🡰" />
+      <Label styleClass="header-title" text="Signup" />
+   </HBox>
+
+   <VBox spacing="20" styleClass="signup-container" AnchorPane.leftAnchor="100" AnchorPane.rightAnchor="100" AnchorPane.topAnchor="100">
+
+      <GridPane hgap="20" vgap="15">
+         <Label styleClass="form-label" text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+         <TextField fx:id="nameField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+         <Label styleClass="form-label" text="Last Name:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+         <TextField fx:id="surnameField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+         <Label styleClass="form-label" text="Email Address:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+         <TextField fx:id="emailField" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+
+         <Label styleClass="form-label" text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+         <PasswordField fx:id="passwordField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+         <Label styleClass="form-label" text="Confirm Password:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+         <PasswordField fx:id="confirmPasswordField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+         <Label styleClass="form-label" text="User Role:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+         <ComboBox fx:id="roleComboBox" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+      </GridPane>
+
+      <VBox fx:id="accountSection" managed="false" spacing="10" styleClass="account-section" visible="false">
+         <Text styleClass="subtitle" text="Account Information" />
+         <GridPane hgap="20" vgap="12">
+            <Label styleClass="form-label" text="Account Number:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="accountNumberField" editable="false" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label styleClass="form-label" text="Client Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="clientNameField" editable="false" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label styleClass="form-label" text="Currency:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <ComboBox fx:id="currencyComboBox" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <Label styleClass="form-label" text="Balance:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="balanceField" editable="false" styleClass="form-field" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <Label styleClass="form-label" text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <ComboBox fx:id="statusComboBox" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+            <Label styleClass="form-label" text="Creation Date:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <TextField fx:id="createdDateField" editable="false" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <columnConstraints>
+               <ColumnConstraints />
+               <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+         </GridPane>
+      </VBox>
+
+      <HBox alignment="CENTER" spacing="20">
+         <Button onAction="#onCancel" styleClass="button-danger" text="Cancel" />
+         <Button onAction="#onCreateUser" styleClass="button-primary" text="Register" />
+      </HBox>
+
+   </VBox>
+</AnchorPane>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Tarifas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #6c5ce7;
+        --secondary: #a8a4e6;
+        --background: #f8f9fe;
+        --text: #2d3436;
+        --spacing-sm: 0.8rem;
+        --spacing-md: 1.2rem;
+        --spacing-lg: 1.6rem;
+    }
+
+    body {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        margin: 0;
+        padding: var(--spacing-lg);
+        background: linear-gradient(135deg, var(--background) 0%, #f1f0ff 100%);
+        color: var(--text);
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing-md);
+    }
+
+    .card {
+        background: white;
+        border-radius: 0.8rem;
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+        box-shadow: 0 5px 20px rgba(108,92,231,0.1);
+        transition: transform 0.2s ease;
+    }
+
+    .card + .card {
+        margin-top: var(--spacing-md);
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--primary);
+        font-size: 1.6rem;
+        margin: 0 0 var(--spacing-lg) 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .form-group {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    select, input {
+        padding: 0.6rem;
+        border: 1px solid var(--secondary);
+        border-radius: 0.4rem;
+        width: 100%;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        margin: 0.3rem 0;
+    }
+
+    .currency-select {
+        width: 140px;
+        background-size: 0.8em;
+        padding-right: 1.8rem;
+    }
+
+    button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.7rem 1.3rem;
+        border-radius: 0.4rem;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        min-width: 120px;
+        justify-content: center;
+    }
+
+    .button-group {
+        display: flex;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
+    }
+
+    table {
+        width: 100%;
+        margin: var(--spacing-md) 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    th, td {
+        padding: 0.8rem;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 0.9rem;
+    }
+
+    th {
+        background: var(--primary);
+        color: white;
+        padding: 1rem;
+    }
+
+    tr:not(:last-child) td {
+        border-bottom: 1px solid #eee;
+    }
+
+    tr:hover td {
+        background: #f9f8ff;
+    }
+
+    .json-output {
+        background: #2d3436;
+        color: #f8f9fe;
+        padding: var(--spacing-md);
+        border-radius: 0.5rem;
+        white-space: pre-wrap;
+        font-family: 'Courier New', monospace;
+        margin-top: var(--spacing-md);
+        font-size: 0.85rem;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .input-section {
+        display: grid;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
+    }
+
+    .actions button {
+        padding: 0.4rem 0.8rem;
+        min-width: auto;
+        font-size: 0.85rem;
+    }
+
+    .rate-badge {
+        background: var(--secondary);
+        color: white;
+        padding: 0.25rem 0.7rem;
+        border-radius: 1rem;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding: var(--spacing-sm);
+        }
+        
+        .container {
+            padding: 0;
+        }
+        
+        .button-group {
+            flex-direction: column;
+        }
+        
+        button {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-money-bill-wave"></i> Generador de Tarifas</h1>
+
+        <div class="card">
+            <h2><i class="fas fa-tasks fa-icon"></i>Tipo de Tarifa</h2>
+            <select id="rateType" class="currency-select" onchange="showFields()">
+                <option value="">Selecciona un tipo</option>
+                <option value="fixed">Pago Fijo</option>
+                <option value="consumption">Pago por Consumo</option>
+                <option value="tiered">Tarifa Escalonada</option>
+                <option value="subscription">Suscripción Periódica</option>
+                <option value="one_time">Pago Único</option>
+            </select>
+        </div>
+
+        <div class="card hidden" id="inputSection">
+            <h2><i class="fas fa-cog fa-icon"></i>Configuración</h2>
+            <table id="inputTable">
+                <tr>
+                    <td>Nombre:</td>
+                    <td><input type="text" id="name" placeholder="Ej: Plan Premium" required></td>
+                </tr>
+                <tr>
+                    <td>Costo:</td>
+                    <td><input type="number" id="cost" step="0.01" placeholder="0.00" required></td>
+                </tr>
+                <tr>
+                    <td>Moneda:</td>
+                    <td>
+                        <select id="currency" class="currency-select" required>
+                            <option value="MXP">🇲🇽 MXP - Peso Mexicano</option>
+                            <option value="USD">🇺🇸 USD - Dólar Americano</option>
+                            <option value="COP">🇨🇴 COP - Peso Colombiano</option>
+                            <option value="BOB">🇧🇴 BOB - Boliviano</option>
+                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                        </select>
+                    </td>
+                </tr>
+                
+                <tr class="optional unit">
+                    <td>Unidad:</td>
+                    <td><input type="text" id="unit" placeholder="Ej: kWh, litros"></td>
+                </tr>
+                <tr class="optional unit_price">
+                    <td>Precio por unidad:</td>
+                    <td><input type="number" id="unit_price" step="0.01" placeholder="0.00"></td>
+                </tr>
+                <tr class="optional minmax">
+                    <td>Rango de unidades:</td>
+                    <td>
+                        <input type="number" id="min_units" placeholder="Mínimo" style="width: 48%">
+                        <input type="number" id="max_units" placeholder="Máximo" style="width: 48%">
+                    </td>
+                </tr>
+                <tr class="optional billing">
+                    <td>Periodicidad:</td>
+                    <td>
+                        <select id="billing_period" class="currency-select">
+                            <option value="">Seleccionar</option>
+                            <option value="monthly">Mensual</option>
+                            <option value="annual">Anual</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <button onclick="addToTable()"><i class="fas fa-plus-circle"></i> Agregar Tarifa</button>
+        </div>
+
+        <div class="card hidden" id="outputSection">
+            <h2><i class="fas fa-table fa-icon"></i>Tarifas Registradas</h2>
+            <table id="ratesTable">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Nombre</th>
+                        <th>Costo</th>
+                        <th>Moneda</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="button-group">
+                <button onclick="generateJSON()">
+                    <i class="fas fa-file-code"></i> Generar JSON
+                </button>
+                <button class="copy-btn" onclick="copyJSON()">
+                    <i class="fas fa-copy"></i> Copiar
+                </button>
+                <button class="download-btn" onclick="downloadJSON()">
+                    <i class="fas fa-download"></i> Descargar
+                </button>
+            </div>
+            <div id="jsonOutput" class="json-output"></div>
+        </div>
+    </div>
+
+    <script>
+        
+        let rates = [];
+        
+        function showFields() {
+            const type = document.getElementById('rateType').value;
+            const inputSection = document.getElementById('inputSection');
+            const optionalFields = document.querySelectorAll('.optional');
+            
+            inputSection.classList.remove('hidden');
+            optionalFields.forEach(field => field.style.display = 'none');
+            
+            switch(type) {
+                case 'fixed':
+                    break;
+                case 'consumption':
+                    document.querySelectorAll('.unit, .unit_price').forEach(f => f.style.display = 'table-row');
+                    break;
+                case 'tiered':
+                    document.querySelectorAll('.unit, .unit_price, .minmax').forEach(f => f.style.display = 'table-row');
+                    break;
+                case 'subscription':
+                    document.querySelector('.billing').style.display = 'table-row';
+                    break;
+                case 'one_time':
+                    break;
+            }
+        }
+
+        function addToTable() {
+            const type = document.getElementById('rateType').value;
+            const rate = {
+                rate_type: type,
+                name: document.getElementById('name').value,
+                cost: parseFloat(document.getElementById('cost').value),
+                currency: document.getElementById('currency').value,
+                unit: document.getElementById('unit').value || undefined,
+                unit_price: parseFloat(document.getElementById('unit_price').value) || undefined,
+                min_units: parseInt(document.getElementById('min_units').value) || undefined,
+                max_units: parseInt(document.getElementById('max_units').value) || undefined,
+                billing_period: document.getElementById('billing_period').value || undefined
+            };
+
+            rates.push(rate);
+            updateTable();
+            clearForm();
+        }
+
+        function updateTable() {
+            const tbody = document.querySelector('#ratesTable tbody');
+            tbody.innerHTML = '';
+            
+            rates.forEach((rate, index) => {
+                const row = `<tr>
+                    <td><span class="rate-badge">${rate.rate_type}</span></td>
+                    <td>${rate.name}</td>
+                    <td>${rate.cost.toFixed(2)}</td>
+                    <td>${rate.currency}</td>
+                    <td class="actions">
+                        <button onclick="editRate(${index})" class="small"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteRate(${index})" class="small danger"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+            
+            document.getElementById('outputSection').classList.remove('hidden');
+        }
+
+        function deleteRate(index) {
+            rates.splice(index, 1);
+            updateTable();
+        }
+
+        function editRate(index) {
+            const rate = rates[index];
+            document.getElementById('rateType').value = rate.rate_type;
+            showFields();
+            document.getElementById('name').value = rate.name;
+            document.getElementById('cost').value = rate.cost;
+            document.getElementById('currency').value = rate.currency;
+            document.getElementById('unit').value = rate.unit || '';
+            document.getElementById('unit_price').value = rate.unit_price || '';
+            document.getElementById('min_units').value = rate.min_units || '';
+            document.getElementById('max_units').value = rate.max_units || '';
+            document.getElementById('billing_period').value = rate.billing_period || '';
+            
+            rates.splice(index, 1);
+            updateTable();
+        }
+
+        function clearForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('cost').value = '';
+            document.getElementById('unit').value = '';
+            document.getElementById('unit_price').value = '';
+            document.getElementById('min_units').value = '';
+            document.getElementById('max_units').value = '';
+            document.getElementById('billing_period').value = '';
+        }
+
+        function generateJSON() {
+            const cleanRates = rates.map(rate => {
+                return Object.fromEntries(
+                    Object.entries(rate).filter(([_, v]) => v !== undefined)
+                );
+            });
+            
+            const jsonOutput = document.getElementById('jsonOutput');
+            jsonOutput.textContent = JSON.stringify(cleanRates, null, 2);
+            jsonOutput.style.display = 'block';
+        }
+
+                function copyJSON() {
+            const jsonOutput = document.getElementById('jsonOutput');
+            navigator.clipboard.writeText(jsonOutput.textContent)
+                .then(() => showSuccessMessage('¡JSON copiado!'));
+        }
+
+        function downloadJSON() {
+            const jsonOutput = document.getElementById('jsonOutput');
+            const blob = new Blob([jsonOutput.textContent], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            
+            a.href = url;
+            a.download = `tarifas_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showSuccessMessage('¡Descarga iniciada!');
+        }
+
+        function showSuccessMessage(text) {
+            const msg = document.createElement('span');
+            msg.className = 'success-msg show-success';
+            msg.textContent = text;
+            
+            const group = document.querySelector('.button-group');
+            group.appendChild(msg);
+            
+            setTimeout(() => {
+                msg.classList.remove('show-success');
+                setTimeout(() => msg.remove(), 300);
+            }, 1500);
+        }
+
+    </script>
+</body>
+</html>

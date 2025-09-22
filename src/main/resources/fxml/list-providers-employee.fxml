@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="800.0" prefWidth="900.0" spacing="10" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.jala.university.presentation.controller.ListProvidersEmployeeController">
+
+    <stylesheets>
+        <URL value="@../css/styles.css" />
+    </stylesheets>
+
+    <HBox prefHeight="80" spacing="20" styleClass="alt-header-box" VBox.vgrow="NEVER">
+        <Label styleClass="alt-header-title" text="Providers List" />
+    </HBox>
+
+    <HBox fillHeight="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="1074.0" spacing="25.0">
+        <TextField fx:id="searchText" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#txtKeyPressed" prefHeight="34.0" prefWidth="362.0" promptText="Searching for name or institution..." HBox.hgrow="ALWAYS" />
+        <Button onAction="#searchEvent" prefHeight="36.0" prefWidth="116.0" styleClass="small-button" text="Search" HBox.hgrow="ALWAYS" />
+        <VBox prefHeight="52.0" prefWidth="100.0">
+            <children>
+                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Filter by Status" />
+                <ComboBox fx:id="comboBoxStatus" minWidth="119.0" onAction="#statusComboboxEvent" prefHeight="42.0" prefWidth="119.0" promptText="Status" styleClass="combo-box" />
+            </children>
+        </VBox>
+        <VBox.margin>
+            <Insets left="50.0" right="50.0" />
+        </VBox.margin>
+    </HBox>
+
+    <HBox alignment="CENTER" prefWidth="1108.0" spacing="10" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets bottom="20" left="10" right="10" top="0" />
+        </padding>
+
+        <TableView fx:id="providersTable" prefHeight="400.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="60" text="ID" />
+                <TableColumn fx:id="nameColumn" prefWidth="200" text="Name" />
+                <TableColumn fx:id="institutionColumn" prefWidth="200" text="Institution" />
+                <TableColumn fx:id="statusColumn" prefWidth="100" text="Status" />
+            </columns>
+        </TableView>
+    </HBox>
+</VBox>

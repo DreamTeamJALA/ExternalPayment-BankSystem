@@ -1,0 +1,158 @@
+.payment-history-container {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 10px;
+}
+
+.payment-history-header {
+    -fx-background-color: transparent;
+    -fx-padding: 20px;
+    -fx-alignment: CENTER;
+    -fx-spacing: 20px;
+}
+
+.payment-history-title {
+    -fx-text-fill: #5CB338;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.payment-history-controls {
+    -fx-spacing: 10px;
+    -fx-padding: 10px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.payment-history-table {
+    -fx-background-color: transparent;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+
+.payment-history-table .column-header-background {
+    -fx-background-color: #5CB338;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 0;
+}
+
+.payment-history-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 10px;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.payment-history-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.payment-history-table .table-cell {
+    -fx-padding: 10px;
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-color: #F0F0F0;
+    -fx-text-fill: #333333;
+    -fx-font-size: 13px;
+}
+
+.payment-history-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.payment-history-table .table-row-cell:odd {
+    -fx-background-color: #F9F9F9;
+}
+
+.payment-history-table .table-row-cell:selected {
+    -fx-background-color: #E8F5E9;
+    -fx-text-fill: #255F38;
+}
+
+.payment-history-table .table-row-cell:hover {
+    -fx-background-color: #F1F8E9;
+}
+
+.payment-history-footer {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 10px;
+}
+
+.status-paid {
+    -fx-text-fill: #5CB338;
+    -fx-font-weight: bold;
+}
+
+.status-pending {
+    -fx-text-fill: #F0AD4E;
+    -fx-font-weight: bold;
+}
+
+.status-failed {
+    -fx-text-fill: #D9534F;
+    -fx-font-weight: bold;
+}
+
+.amount-positive {
+    -fx-text-fill: #5CB338;
+}
+
+.amount-negative {
+    -fx-text-fill: #D9534F;
+}
+
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #DDDDDD;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #5CB338;
+    -fx-background-radius: 0 8px 8px 0;
+}
+
+.date-picker .arrow {
+    -fx-background-color: white;
+}
+
+.date-picker .text-field {
+    -fx-background-color: white;
+    -fx-border-width: 0;
+    -fx-background-radius: 8px 0 0 8px;
+}
+
+.filter-combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #DDDDDD;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.filter-combo-box .arrow-button {
+    -fx-background-color: #5CB338;
+    -fx-background-radius: 0 8px 8px 0;
+}
+
+.filter-combo-box .arrow {
+    -fx-background-color: white;
+}
+
+.search-field {
+    -fx-background-color: white;
+    -fx-border-color: #DDDDDD;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-prompt-text-fill: #999999;
+}
+
+.search-field:focused {
+    -fx-border-color: #5CB338;
+    -fx-effect: dropshadow(gaussian, rgba(92,179,56,0.2), 5, 0.5, 0, 1);
+}

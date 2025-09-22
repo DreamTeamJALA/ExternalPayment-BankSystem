@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.jala.university.presentation.controller.ClientMenuController"
+            prefWidth="1300" prefHeight="800"
+            styleClass="root" >
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+        <URL value="@../css/menu-styles.css"/>
+        <URL value="@../css/client-menu-styles.css"/>
+    </stylesheets>
+
+    <VBox styleClass="root-pane"
+          AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <HBox styleClass="header-box" prefHeight="80" spacing="20">
+            <Label text="My Digital Banking" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button fx:id="balanceToggleButton" text="Hide Balance" styleClass="button-secondary" onAction="#onToggleBalance"/>
+                <Button text="Notifications" styleClass="button-secondary" onAction="#onSearchServices"/>
+                <Button text="Logout" styleClass="button-danger" onAction="#onLogout"/>
+            </HBox>
+        </HBox>
+
+        <HBox VBox.vgrow="ALWAYS">
+
+            <VBox styleClass="sidebar" HBox.hgrow="NEVER" VBox.vgrow="ALWAYS">
+                <VBox styleClass="user-info" spacing="5">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label styleClass="user-icon"/>
+                        <VBox alignment="CENTER_LEFT" spacing="2">
+                            <Label fx:id="clientNameLabel" text="Client Name" styleClass="client-name"/>
+                            <Label text="Client" styleClass="client-role"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="15">
+                    <Button fx:id="homeButton" text="Home" styleClass="button-sidebar" onAction="#onHome"/>
+                    <Button text="Search Services" styleClass="button-sidebar" onAction="#onSearchServices"/>
+                    <Button text="Favorites" styleClass="button-sidebar" onAction="#onFavorites"/>
+                    <Button text="History" styleClass="button-sidebar" onAction="#onHistory"/>
+                    <Button text="Settings" styleClass="button-sidebar" onAction="#onSettings"/>
+                </VBox>
+            </VBox>
+            <ScrollPane fx:id="mainScrollPane"
+                        fitToWidth="true" fitToHeight="true"
+                        HBox.hgrow="ALWAYS"
+                        AnchorPane.topAnchor="80"
+                        AnchorPane.leftAnchor="200"
+                        AnchorPane.rightAnchor="0"
+                        AnchorPane.bottomAnchor="0">
+                <fx:include source="client-dashboard.fxml"/>
+            </ScrollPane>
+
+        </HBox>
+    </VBox>
+</AnchorPane>

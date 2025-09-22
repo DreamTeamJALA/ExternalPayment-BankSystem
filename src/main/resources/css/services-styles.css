@@ -1,0 +1,76 @@
+.root {
+    -fx-font-family: 'Roboto', sans-serif;
+    -fx-background-color: #FFFFFF;
+    -fx-font-smoothing-type: gray;
+}
+
+.main-header {
+    -fx-background-color: #5CB338;
+    -fx-pref-height: 80px;
+    -fx-alignment: center;
+}
+
+.welcome-title {
+    -fx-font-size: 24px;
+    -fx-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.main-content {
+    -fx-padding: 100px 0 0 0;
+    -fx-alignment: top-center;
+}
+
+.main-title {
+    -fx-font-size: 24px;
+    -fx-fill: #333333;
+    -fx-font-weight: 500;
+}
+
+.main-separator .line {
+    -fx-border-color: #5CB338;
+    -fx-border-width: 1px;
+    -fx-pref-width: 400px;
+}
+
+.button {
+    -fx-background-radius: 28px;
+    -fx-padding: 12px 32px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-min-width: 120px;
+}
+
+.button-primary {
+    -fx-background-color: #5CB338;
+    -fx-text-fill: white;
+}
+
+.button-primary:hover {
+    -fx-background-color: #4CA32D;
+}
+
+.button-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: #5CB338;
+    -fx-border-radius: 28px;
+    -fx-text-fill: #5CB338;
+    -fx-border-width: 1.5px;
+}
+
+.button-outline:hover {
+    -fx-background-color: rgba(92,179,56,0.1);
+}
+
+.text-field, .text-area {
+    -fx-border-color: #CCCCCC;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px;
+    -fx-font-size: 14px;
+}
+
+.text-area {
+    -fx-wrap-text: true;
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<VBox spacing="20" prefWidth="1200" prefHeight="800"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.university.presentation.controller.AddProviderController"
+      styleClass="provider-container">
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+        <URL value="@../css/provider-form.css"/>
+    </stylesheets>
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox styleClass="alt-header-box" prefHeight="80" spacing="20"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+        <Label text="Add New Provider" styleClass="alt-header-title"/>
+    </HBox>
+
+    <!-- Required Information Section -->
+    <VBox spacing="15" styleClass="provider-section-box">
+        <Label text="Required Information" styleClass="subtitle, provider-section-title">
+            <font>
+                <Font size="16"/>
+            </font>
+        </Label>
+
+        <GridPane vgap="15" hgap="15">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" prefWidth="180"/>
+                <ColumnConstraints prefWidth="300"/>
+                <ColumnConstraints prefWidth="150"/>
+            </columnConstraints>
+
+            <!-- Provider Name -->
+            <Label text="Provider Name *" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                   styleClass="provider-form-label"/>
+            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <TextField fx:id="nameField" styleClass="form-field, provider-form-field"/>
+                <Label fx:id="nameErrorLabel" text="⚠ Name required" visible="false"
+                       style="-fx-text-fill: red;"/>
+            </VBox>
+
+            <!-- Institution -->
+            <Label text="Institution *" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                   styleClass="provider-form-label"/>
+            <TextField fx:id="institutionField" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       styleClass="form-field, provider-form-field"/>
+
+            <!-- Service Type -->
+            <Label text="Service Type *" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                   styleClass="provider-form-label"/>
+            <ComboBox fx:id="serviceTypeComboBox" promptText="Select type..."
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"
+                      styleClass="provider-combo-box" maxWidth="Infinity"/>
+            <Button text="Add +" fx:id="addServiceTypeButton" GridPane.rowIndex="2" GridPane.columnIndex="2"
+                    onAction="#onAddServiceType"  styleClass="small-button" />
+
+            <!-- Status -->
+            <Label text="Status *" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                   styleClass="provider-form-label"/>
+            <ComboBox fx:id="statusComboBox" promptText="Select status..."
+                      GridPane.rowIndex="3" GridPane.columnIndex="1"
+                      styleClass="provider-combo-box" maxWidth="Infinity"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Optional Information Section -->
+    <VBox spacing="15" styleClass="provider-section-box">
+        <Label text="Additional Information (Optional)" styleClass="subtitle, provider-section-title">
+            <font>
+                <Font size="16"/>
+            </font>
+        </Label>
+
+        <GridPane vgap="15" hgap="15">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" prefWidth="180"/>
+                <ColumnConstraints prefWidth="300"/>
+                <ColumnConstraints prefWidth="200"/>
+            </columnConstraints>
+
+            <!-- Legal Documentation -->
+            <Label text="Legal Documentation" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                   styleClass="provider-form-label"/>
+            <TextField fx:id="legalDocumentationField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       styleClass="provider-form-field" promptText="Path/File..."/>
+            <Button text="Browse File" fx:id="browseLegalDocButton" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                    onAction="#onBrowseLegalDoc" styleClass="small-button" />
+        </GridPane>
+    </VBox>
+
+    <!-- Buttons Section -->
+    <HBox spacing="15" alignment="CENTER_RIGHT" styleClass="provider-button-section">
+        <Button text="Cancel" onAction="#onCancelProvider"
+                styleClass="button, button-danger"/>
+        <Button text="Save Provider" onAction="#onSaveProvider"
+                styleClass="button, button-primary"/>
+    </HBox>
+</VBox>

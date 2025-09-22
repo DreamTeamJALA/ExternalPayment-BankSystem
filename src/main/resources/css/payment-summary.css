@@ -1,0 +1,222 @@
+BorderPane {
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+    -fx-padding: 0;
+}
+
+.header-box {
+    -fx-background-color: #5CB338;
+    -fx-background-radius: 12px 12px 0 0;
+    -fx-padding: 15px;
+    -fx-alignment: center;
+}
+
+.modal-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 0;
+}
+
+.content-box {
+    -fx-padding: 15px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 0 0 12px 12px;
+}
+
+.modal-label {
+    -fx-text-fill: #3B7824;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 0;
+}
+
+.modal-value {
+    -fx-text-fill: #333333;
+    -fx-font-size: 14px;
+}
+
+.total-label {
+    -fx-text-fill: #5CB338;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.section-label {
+    -fx-text-fill: #3B7824;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 0;
+}
+
+.main-separator {
+    -fx-padding: 10px 0;
+}
+
+.main-separator .line {
+    -fx-border-color: #5CB338;
+    -fx-border-width: 1px;
+    -fx-stroke-width: 1px;
+}
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+    -fx-min-height: 180px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #5CB338;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 10px;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Distribución automática de columnas */
+.table-view .column-header,
+.table-view .table-cell {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10px;
+}
+
+.table-view .table-cell {
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-color: #F0F0F0;
+    -fx-text-fill: #333333;
+    -fx-font-size: 13px;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #F9F9F9;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #F1F8E9;
+}
+
+.total-container {
+    -fx-background-color: #DFD8C8;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+    -fx-spacing: 10px;
+}
+
+.total-value {
+    -fx-text-fill: #3B7824;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.message-container {
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+    -fx-alignment: center;
+}
+
+.message-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 0;
+    -fx-alignment: center;
+    -fx-wrap-text: true;
+}
+
+.message-container.sufficient {
+    -fx-background-color: #D3E671;
+    -fx-border-color: #5CB338;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+.message-container.insufficient {
+    -fx-background-color: #FF8A8A;
+    -fx-border-color: #D84040;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+.sufficient-text {
+    -fx-text-fill: #2E7D32;
+}
+
+.insufficient-text {
+    -fx-text-fill: #C62828;
+}
+
+.button {
+    -fx-background-radius: 25px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-border-width: 0;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0.5, 0, 1);
+    -fx-min-width: 120px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0.5, 0, 2);
+}
+
+.button:pressed {
+    -fx-effect: none;
+}
+
+.button-primary {
+    -fx-background-color: #5CB338;
+}
+
+.button-primary:hover {
+    -fx-background-color: #48962C;
+}
+
+.button-neutral {
+    -fx-background-color: #6C757D;
+}
+
+.button-neutral:hover {
+    -fx-background-color: #5A6268;
+}
+
+ScrollPane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+ScrollPane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.info-grid {
+    -fx-padding: 10px;
+    -fx-background-color: #FFF4A4;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+}

@@ -1,0 +1,28 @@
+.edit-header {
+    -fx-background-color: #5CB338;
+    -fx-pref-height: 80px;
+}
+
+.form-container {
+    -fx-padding: 20px;
+    -fx-spacing: 25px;
+    -fx-alignment: center;
+}
+
+.form-field {
+    -fx-pref-width: 300px;
+    -fx-pref-height: 40px;
+}
+
+.combo-box.form-field {
+    -fx-pref-width: 300px;
+}
+
+#passwordField:disabled,
+#confirmPasswordField:disabled {
+    -fx-opacity: 0.5;
+}
+
+.check-box {
+    -fx-alignment: center-left;
+}

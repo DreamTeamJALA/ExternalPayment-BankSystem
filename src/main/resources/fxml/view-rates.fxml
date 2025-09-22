@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.university.presentation.controller.ViewRatesController"
+      styleClass="modal-container"
+      spacing="10" alignment="TOP_CENTER"
+      prefWidth="600" prefHeight="500">
+
+    <stylesheets>
+        <URL value="@../css/styles.css"/>
+    </stylesheets>
+
+    <Label fx:id="lblService" text="Service ID: " styleClass="modal-title"/>
+
+    <TableView fx:id="ratesTable" styleClass="table-view" prefHeight="300" VBox.vgrow="ALWAYS" editable="true">
+        <columns>
+            <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+            <TableColumn fx:id="colName" text="Name" prefWidth="150"/>
+            <TableColumn fx:id="colCost" text="Cost" prefWidth="80"/>
+            <TableColumn fx:id="colCurrency" text="Currency" prefWidth="80"/>
+            <TableColumn fx:id="colDetails" text="Details" prefWidth="200"/>
+            <TableColumn fx:id="colSelect" text="Select" prefWidth="60"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="20" alignment="CENTER_RIGHT">
+        <Label text="Total: " styleClass="total-label"/>
+        <Label fx:id="lblTotal" text="0.00" styleClass="total-label"/>
+        <Button fx:id="btnPay" text="Complete Payment" styleClass="button-primary"/>
+    </HBox>
+</VBox>

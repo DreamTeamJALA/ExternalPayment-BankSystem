@@ -1,0 +1,10 @@
+.login-container {
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+    -fx-padding: 40px 0 0 0;
+}
+
+.login-field {
+    -fx-pref-width: 320px;
+    -fx-pref-height: 40px;
+}

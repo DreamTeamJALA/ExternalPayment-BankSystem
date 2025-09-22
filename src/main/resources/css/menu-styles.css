@@ -1,0 +1,141 @@
+.main-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-viewport-margin: 0;
+}
+
+.main-content {
+    -fx-spacing: 30px;
+    -fx-padding: 20px;
+}
+
+.sidebar {
+    -fx-background-color: #4FA82F;
+    -fx-padding: 20px;
+    -fx-spacing: 20px;
+    -fx-min-width: 200px;
+}
+
+.user-info {
+    -fx-padding: 10px 0;
+    -fx-spacing: 5px;
+}
+
+.user-icon {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-background-color: #255F38;
+    -fx-background-radius: 50%;
+    -fx-background-size: 30px 30px;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.client-name {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.client-role {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 0;
+}
+
+.button-sidebar {
+    -fx-background-color: #397625;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 16px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #255F38;
+    -fx-border-width: 1;
+}
+
+.button-sidebar:hover {
+    -fx-background-color: #48962C;
+}
+
+.button-sidebar:pressed {
+    -fx-background-color: #2E5D1C;
+}
+
+.subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #255F38;
+}
+
+.main-separator .line {
+    -fx-border-color: #1ABC9C;
+}
+
+.favorite-service-box {
+    -fx-background-color: #FFF0BD;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-min-width: 150;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+
+.service-btn, .service-button {
+    -fx-background-color: #FFF0BD;
+    -fx-text-fill: #333333;
+    -fx-padding: 10px 14px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 12px;
+}
+
+.service-btn:hover, .service-button:hover {
+    -fx-background-color: #FFE59A;
+}
+
+.dashboard-row {
+    -fx-spacing: 20px;
+    -fx-alignment: top-center;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-padding: 0;
+}
+
+.balance-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #379237;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.detail-value {
+    -fx-text-fill: #666666;
+    -fx-font-size: 12px;
+    -fx-padding: 0;
+}
+
+.transactions-table {
+    -fx-background-color: white;
+    -fx-border-width: 0;
+    -fx-padding: 10px;
+}
+
+.transactions-table .column-header-background {
+    -fx-background-color: #5CB338;
+}
+
+.transactions-table .column-header,
+.transactions-table .table-cell {
+    -fx-padding: 6px;
+    -fx-font-size: 11px;
+}
